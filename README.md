@@ -10,7 +10,7 @@
 | **Realm path** | `gno.land/r/nym-brieffactory001/pixelcommons/v1` |
 | **Chain** | onyx (`onyx-1`), RPC `https://rpc.onyx.testnets.gno.land:443` |
 | **On-chain source** | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons/v1$source |
-| **Demo video** | [docs/demo.mp4](docs/demo.mp4) (under 2 minutes, captioned) |
+| **Demo video** | [docs/demo.mp4](docs/demo.mp4) (about 2 minutes, captioned) |
 
 > An earlier prototype of this realm is also on testnet at `gno.land/r/nym-brieffactory001/pixelcommons`. `v1` is the release: it adds the grid-layout time-lapse page. Use `v1`.
 
