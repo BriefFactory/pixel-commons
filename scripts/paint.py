@@ -11,7 +11,7 @@ gnokey will prompt for each key's password.
 """
 import os, re, subprocess, sys
 
-PKG = "gno.land/r/nym-brieffactory001/pixelcommons"
+PKG = "gno.land/r/nym-brieffactory001/pixelcommons/v1"
 RPC = "https://rpc.onyx.testnets.gno.land:443"
 
 def segments(lines):
