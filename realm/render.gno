@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-const realmPath = "/r/nym-brieffactory001/pixelcommons"
+const realmPath = "/r/nym-brieffactory001/pixelcommons/v1"
 
 // Render serves:
 //
@@ -117,10 +117,28 @@ func renderTimelapse() string {
 		return b.String()
 	}
 	b.WriteString("A frame every " + strconv.Itoa(SnapshotEvery) + " pixels painted (the latest " + strconv.Itoa(MaxSnapshots) + " are kept).\n\n")
-	for i := range snapshots {
-		b.WriteString("![frame at block " + strconv.FormatInt(snapAt[i], 10) + "](" + svgURI(decode(snapshots[i]), 5, false) + ") ")
+	// frames in a 6-column table, newest frame last, then the live wall
+	cols := 6
+	n := len(snapshots) + 1
+	b.WriteString("|" + strings.Repeat("   |", cols) + "\n|" + strings.Repeat("---|", cols) + "\n")
+	for i := 0; i < n; i += cols {
+		imgs, caps := "|", "|"
+		for j := i; j < i+cols; j++ {
+			switch {
+			case j < len(snapshots):
+				hs := strconv.FormatInt(snapAt[j], 10)
+				imgs += " ![frame at block " + hs + "](" + svgURI(decode(snapshots[j]), 4, false) + ") |"
+				caps += " block " + hs + " |"
+			case j == len(snapshots):
+				imgs += " ![now](" + svgURI(canvas, 4, false) + ") |"
+				caps += " **now** |"
+			default:
+				imgs += "   |"
+				caps += "   |"
+			}
+		}
+		b.WriteString(imgs + "\n" + caps + "\n")
 	}
-	b.WriteString("\n\n![now](" + svgURI(canvas, 5, false) + ") ← now\n")
 	return b.String()
 }
 

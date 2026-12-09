@@ -1,14 +1,18 @@
+![banner](docs/img/banner.png)
+
 # 🎨 Pixel Commons
 
 **A shared 32×32 pixel mural that lives entirely in gno.land chain state and draws itself as SVG inside gnoweb.** Anyone can paint. Every address has an ink well that refills one drop per block, so the wall belongs to whoever shows up and works together.
 
 | | |
 |---|---|
-| **Live wall (gnoweb)** | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons |
-| **Realm path** | `gno.land/r/nym-brieffactory001/pixelcommons` |
+| **Live wall (gnoweb)** | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons/v1 |
+| **Realm path** | `gno.land/r/nym-brieffactory001/pixelcommons/v1` |
 | **Chain** | onyx (`onyx-1`), RPC `https://rpc.onyx.testnets.gno.land:443` |
-| **On-chain source** | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons$source |
-| **Demo video** | see the DoraHacks BUIDL page |
+| **On-chain source** | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons/v1$source |
+| **Demo video** | [docs/demo.mp4](docs/demo.mp4) (under 2 minutes, captioned) |
+
+> An earlier prototype of this realm is also on testnet at `gno.land/r/nym-brieffactory001/pixelcommons`. `v1` is the release: it adds the grid-layout time-lapse page. Use `v1`.
 
 ## What makes it fun
 
@@ -20,13 +24,27 @@
 
 The wall on testnet currently shows a frothy tavern mug and "CHEERS", painted by four wallets with [scripts/paint.py](scripts/paint.py) from [art/cheers-mug.txt](art/cheers-mug.txt).
 
+## Screenshots
+
+| The shared 32×32 wall, rendered as SVG |
+|---|
+| ![The shared 32×32 wall, rendered as SVG](docs/img/wall.png) |
+
+| Time-lapse from on-chain snapshots |
+|---|
+| ![Time-lapse from on-chain snapshots](docs/img/timelapse.png) |
+
+| A painter page: strokes and ink |
+|---|
+| ![A painter page: strokes and ink](docs/img/painter.png) |
+
 ## Paint on testnet
 
 Get testnet GNOT from the [faucet](https://faucet.gno.land), then:
 
 ```bash
 R="-gas-fee 100000ugnot -gas-wanted 30000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443"
-P=gno.land/r/nym-brieffactory001/pixelcommons
+P=gno.land/r/nym-brieffactory001/pixelcommons/v1
 
 # one red pixel at (5, 5)
 gnokey maketx call -pkgpath $P -func Paint -args 5 -args 5 -args 8 $R mykey
@@ -108,18 +126,18 @@ export GNOROOT=$PWD/gno-src
 cd realm
 gno test -v .     # painting, territory transfer, ink limits and refill, validation, frames, every page
 gno lint .
-gnodev local .    # http://127.0.0.1:8888/r/nym-brieffactory001/pixelcommons
+gnodev local .    # http://127.0.0.1:8888/r/nym-brieffactory001/pixelcommons/v1
 ```
 
 ## Deploy
 
 ```bash
-gnokey maketx addpkg -pkgdir realm -pkgpath gno.land/r/<your-namespace>/pixelcommons \
+gnokey maketx addpkg -pkgdir realm -pkgpath gno.land/r/<your-namespace>/pixelcommons/v1 \
   -gas-fee 100000ugnot -gas-wanted 95000000 -broadcast \
   -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <key>
 ```
 
-If you deploy under another path, update `realmPath` in `render.gno`.
+If you deploy under another path, update `realmPath` in `render.gno` and `module` in `gnomod.toml`.
 
 ## Next steps
 

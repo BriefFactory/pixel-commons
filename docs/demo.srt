@@ -1,0 +1,47 @@
+1
+00:00:00,100 --> 00:00:10,084
+Pixel Commons is a shared pixel mural that lives entirely in gno land chain state, and draws itself right inside gnoweb. No front end, no server. Just a realm.
+
+2
+00:00:10,784 --> 00:00:20,624
+Here is the realm just after deployment on the onyx testnet. The wall is one thousand twenty four bytes of state, and Render turns it into an SVG image that gnoweb shows directly.
+
+3
+00:00:21,324 --> 00:00:31,260
+Anyone can paint with a normal gnokey call. Paint sets one pixel. Paint Row sets up to thirty two pixels in one transaction from a string of palette digits, and a dot skips a pixel.
+
+4
+00:00:31,960 --> 00:00:40,048
+We split a design across four testnet wallets and painted it live. These frames were captured from the public gnoweb page while the transactions landed.
+
+5
+00:00:47,948 --> 00:00:58,244
+Painting is free apart from gas, but every address has an ink well of one hundred twenty eight drops that refills one drop per block. Nobody can flood the wall alone, but a group can.
+
+6
+00:00:58,944 --> 00:01:03,288
+The grid page overlays coordinates, so you can plan exactly where to paint.
+
+7
+00:01:03,988 --> 00:01:12,748
+The realm remembers who last painted each pixel. The territory board ranks painters by the pixels they currently hold, so painting over someone takes their ground.
+
+8
+00:01:13,448 --> 00:01:17,936
+Every painter has a page with their live ink level and a map of the territory they hold.
+
+9
+00:01:18,636 --> 00:01:25,668
+Every fifty pixels, the realm saves a frame, so the wall's whole history is on chain and plays back as a time lapse.
+
+10
+00:01:26,368 --> 00:01:31,336
+You can also paint from the page itself with the Adena wallet, using gnoweb's built in forms.
+
+11
+00:01:32,036 --> 00:01:45,500
+Under the hood it is about five hundred lines of Gno. Ink is computed lazily from block height, the SVG merges same color runs to stay small, and the tests cover painting, territory, ink limits, frames, and every page.
+
+12
+00:01:46,200 --> 00:01:49,872
+Grab a brush. The wall is live on the onyx testnet now.
