@@ -1,16 +1,16 @@
 ![banner](docs/img/banner.png)
 
-# 🎨 Pixel Commons
+# Pixel Commons
 
 **A shared 32×32 pixel mural that lives entirely in gno.land chain state and draws itself as SVG inside gnoweb.** Anyone can paint. Every address has an ink well that refills one drop per block, so the wall belongs to whoever shows up and works together.
 
 | | |
 |---|---|
-| **Live wall (gnoweb)** | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons/v1 |
-| **Realm path** | `gno.land/r/nym-brieffactory001/pixelcommons/v1` |
-| **Chain** | onyx (`onyx-1`), RPC `https://rpc.onyx.testnets.gno.land:443` |
-| **On-chain source** | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons/v1$source |
-| **Demo video** | [docs/demo.mp4](docs/demo.mp4) (about 2 minutes, captioned) |
+| Live wall (gnoweb) | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons/v1 |
+| Realm path | `gno.land/r/nym-brieffactory001/pixelcommons/v1` |
+| Chain | onyx (`onyx-1`), RPC `https://rpc.onyx.testnets.gno.land:443` |
+| On-chain source | https://onyx.testnets.gno.land/r/nym-brieffactory001/pixelcommons/v1$source |
+| Demo video | [docs/demo.mp4](docs/demo.mp4) (about 2 minutes, captioned) |
 
 > An earlier prototype of this realm is also on testnet at `gno.land/r/nym-brieffactory001/pixelcommons`. `v1` is the release: it adds the grid-layout time-lapse page. Use `v1`.
 
@@ -59,7 +59,7 @@ Or use the **Paint** forms on the page with the Adena wallet. The `:grid` page o
 | `0` | `1` | `2` | `3` | `4` | `5` | `6` | `7` |
 |---|---|---|---|---|---|---|---|
 | black | navy (background) | plum | green | brown | slate | silver | cream |
-| **`8`** | **`9`** | **`a`** | **`b`** | **`c`** | **`d`** | **`e`** | **`f`** |
+| `8` | **`9`** | **`a`** | **`b`** | **`c`** | **`d`** | **`e`** | **`f`** |
 | red | orange | yellow | lime | sky | lavender | pink | peach |
 
 ### Paint a whole design
@@ -87,7 +87,7 @@ flowchart LR
 |---|---|---|
 | `canvas` | `[]byte` (1024) | palette index per pixel |
 | `owner` | `[]int` (1024) | index of the painter who last painted each pixel, −1 if untouched |
-| `painters` | `avl.Tree` addr → `*Painter` | strokes, pixels held, ink and last-seen height |
+| `painters` | `avl.Tree` addr to `*Painter` | strokes, pixels held, ink and last-seen height |
 | `snapshots` | `[]string` | up to 24 frames, 1024 hex digits each, one every 50 strokes |
 | `recent` | `[]Stroke` | last 10 strokes for the feed |
 
